@@ -1,11 +1,11 @@
 # Current State
 
-Last cross-checked: 2026-10-22 (v2.3.0 release — see log/recent.md)
+Last cross-checked: 2026-12-15 (message-bus plugin kept — see log/recent.md)
 
 ## Summary
 
 - Native Windows NVIDIA driver post-install debloater. Pure Rust crate at
-  repo root (`src/`, 88 unit/integration tests, unsafe confined to the
+  repo root (`src/`, 89 unit/integration tests, unsafe confined to the
   `ffi*` module family). C++ legacy version is gone.
   `python build.py` or `cargo build --release` builds `RustyButterKnife.exe`
   with explicit target triples, PE-machine verification and compiler path

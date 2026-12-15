@@ -33,7 +33,8 @@ pub fn build_components() -> &'static [Component] {
                 &[
                     "*Telemetry*",
                     "_DisplayDriverRAS.dll",
-                    "_NvMsgBusBroadcast.dll",
+                    // Not _NvMsgBusBroadcast.dll: local container IPC, not
+                    // confidently telemetry, so it is kept (fail closed).
                     "_nvtopps.dll",
                     "_NvGSTPlugin.dll",
                     "NvTelemetry*.dll",

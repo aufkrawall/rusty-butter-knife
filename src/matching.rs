@@ -64,7 +64,6 @@ pub fn module_is_telemetry_or_updater(path: &str) -> bool {
     const GLOBS: &[&str] = &[
         "*Telemetry*",
         "_DisplayDriverRAS.dll",
-        "_NvMsgBusBroadcast.dll",
         "_nvtopps.dll",
         "_NvGSTPlugin.dll",
         "nvprofileupdaterplugin.dll",
@@ -572,10 +571,6 @@ mod tests {
             "_DisplayDriverRAS.dll"
         );
         assert!(
-            module_is_telemetry_or_updater("_NvMsgBusBroadcast.dll"),
-            "_NvMsgBusBroadcast.dll"
-        );
-        assert!(
             module_is_telemetry_or_updater("_nvtopps.dll"),
             "_nvtopps.dll"
         );
@@ -592,6 +587,32 @@ mod tests {
             "NvProfileUpdaterPlugin.dll"
         );
         assert!(!module_is_telemetry_or_updater("nvcuda.dll"));
+        // Message-bus broadcast plugin is local IPC, not telemetry.
+        assert!(!module_is_telemetry_or_updater("_NvMsgBusBroadcast.dll"));
+    }
+
+    #[test]
+    fn message_bus_plugins_never_match_any_component() {
+        let all_keys: Vec<&str> = build_components().iter().map(|c| c.key.as_str()).collect();
+        let all = only(&all_keys);
+        let dir = "C:\\WINDOWS\\System32\\DriverStore\\FileRepository\\nv_dispi.inf_amd64_da51e5796702c926\\Display.NvContainer";
+        // Local inter-process message bus of the NVIDIA containers: kept even
+        // with every component selected (fail closed; not confidently bloat).
+        for leaf in [
+            "plugins\\LocalSystem\\_NvMsgBusBroadcast.dll",
+            "NvMessageBus.dll",
+            "messagebus_client.conf",
+            "plugins\\LocalSystem\\messagebus.conf",
+        ] {
+            let p = win(&format!("{dir}\\{leaf}"));
+            assert!(match_component_for_path(&p, &all).is_none(), "{leaf}");
+        }
+        // Sibling telemetry plugins in the same folder are still targeted.
+        for leaf in ["_DisplayDriverRAS.dll", "_nvtopps.dll", "_NvGSTPlugin.dll"] {
+            let p = win(&format!("{dir}\\plugins\\LocalSystem\\{leaf}"));
+            let got = match_component_for_path(&p, &all).map(|c| c.key.clone());
+            assert_eq!(got.as_deref(), Some("Telemetry"), "{leaf}");
+        }
     }
 
     #[test]

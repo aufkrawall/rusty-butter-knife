@@ -1,6 +1,6 @@
 # Known and Accepted Debt
 
-Last verified: 2026-10-22
+Last verified: 2026-12-15
 
 Primary sources:
 - `AGENTS.md`
@@ -17,7 +17,7 @@ becomes cheap or safe to fix should be fixed and removed from this page.
 
 ## No sanitizers/fuzzing; partial destructive-path coverage
 
-As of 2026-10-22 the Rust crate has 88 tests (`cargo test --all-targets`) and a
+As of 2026-12-15 the Rust crate has 89 tests (`cargo test --all-targets`) and a
 Windows GitHub Actions gate that runs build, clippy `-D warnings`, all tests and
 safe CLI smokes on pushes/pull requests. Existing source is not guaranteed
 whole-tree rustfmt-clean; the project intentionally avoids unrelated formatter
@@ -32,6 +32,20 @@ sacrificial VM. Matching/report logic is well covered, but truly destructive
 Win32 call sites are still exercised only indirectly or via dry-run. A future
 improvement would be a disposable VM harness with synthetic NVIDIA-like
 fixtures and snapshot rollback.
+
+## `_nvtopps.dll` classified as Telemetry without notebook evidence
+
+`_nvtopps.dll` is in the default-on `Telemetry` component. Its registry key
+`NVDisplay.ContainerLocalSystem\Parameters\LocalSystem\NvTopps` carries
+values such as `WM2_VERSION`, `BB2_VERSION`, `MAX_PPW_VERSION` and
+`TURBO_MODE_VERSION` (observed on a desktop, 2026-12-15), which *suggests*
+notebook power-policy duties (WhisperMode / BatteryBoost / Max-Q) next to
+the diagnostics database (`nvtopps.db3`). Unverified inference from names
+only. Before changing defaults, confirm on a notebook whether removing it
+degrades those features; if so, move it out of `Telemetry` (e.g. into an
+opt-in component). Context: a 2026-12 community report also listed it as
+telemetry; that report's `_NvMsgBusBroadcast.dll` note led to keeping that
+plugin (see `log/recent.md`).
 
 ## Scheduled-task CSV fallback heuristic
 

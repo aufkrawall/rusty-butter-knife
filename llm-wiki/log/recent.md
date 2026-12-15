@@ -1,3 +1,30 @@
+## 2026-12-15 — Keep `_NvMsgBusBroadcast.dll`; triage of community logging report
+
+A community comment (aimed at NVCleanstall/RBK) proposed NVIDIA log-level
+edits (`.conf`/`.json`/`.nvi`/`arguments.txt` `-l`/INF `LogLevel` → 0),
+`DisableLoad` registry values for container plugins, INF edits with
+re-signing, removing the NVIDIA App AI/MCP server, and telemetry endpoints.
+Triage outcome:
+
+- Acted: `_NvMsgBusBroadcast.dll` was removed from the `Telemetry` globs
+  (`components.rs`) and from `module_is_telemetry_or_updater`
+  (`matching.rs`). It had been there since the initial commit without
+  rationale; it is container message-bus IPC, not confirmed telemetry, so
+  fail-closed targeting keeps it. Regression test
+  `message_bus_plugins_never_match_any_component` (all components on) fails
+  without the change.
+- Already covered: `_DisplayDriverRAS`/`_nvtopps`/`_NvGSTPlugin` deletion;
+  post-install `.nvi` live in `Installer2` (deleted by `Installer2Cache`).
+- Declined: `LogLevel`/`-l 0` is outside NVIDIA's documented 1–6 range
+  (undefined semantics) and would rewrite signed DriverStore files;
+  `DisableLoad` would introduce the first registry writes for little gain
+  over deletion; INF edits/re-signing and installer switches are repackager
+  scope; endpoint blocking is firewall scope.
+- Open: `_nvtopps.dll` may serve notebook power policy (see `known-debt.md`);
+  MCP server paths unverified (no NVIDIA App on the dev box).
+- Dev-box note: VS 2026 default MSVC toolset 14.52 lacked `link.exe`; the gate
+  ran in a Developer PowerShell pinned with `-vcvars_ver=14.44`.
+
 ## 2026-10-22 — Release v2.3.0
 
 Bumped package version to 2.3.0 (`Cargo.toml`, `Cargo.lock`, `src/app.rs`)
