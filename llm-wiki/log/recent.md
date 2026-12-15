@@ -7,6 +7,14 @@ Sole content change: the Telemetry component no longer deletes
 plugin rather than a confirmed telemetry module; `_DisplayDriverRAS.dll`,
 `_nvtopps.dll` and `_NvGSTPlugin.dll` are still removed.
 
+Release published as tag `v2.3.1` by run 49493680041: gate green on `f8bac7d`,
+then the empty `[release]` head `c2310f6` (identical tree) ran the release job
+and uploaded the PE-verified x86_64 executable; the downloaded asset reports
+"Rusty Butter Knife version 2.3.1" (asset sha256 differs from the local build
+only because CI compiles with stable while this host uses nightly). The
+generated notes carried just the compare link, so the release body was
+replaced with the v2.3.1 `CHANGELOG.md` section plus that link.
+
 ## 2026-12-15 — Keep `_NvMsgBusBroadcast.dll`; triage of community logging report
 
 A community comment (aimed at NVCleanstall/RBK) proposed NVIDIA log-level
