@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v2.3.1 - 2026-12-15
+
 ### Changed
 
 - **NVIDIA message-bus plugin is kept:** the Telemetry component no longer deletes `_NvMsgBusBroadcast.dll`. It is the NVIDIA Display Container's local inter-process message-bus plugin, not a confirmed telemetry module, so it now stays in place like the rest of the message bus (`NvMessageBus.dll`, `messagebus*.conf`). The telemetry plugins `_DisplayDriverRAS.dll`, `_nvtopps.dll` and `_NvGSTPlugin.dll` are still removed. Thanks to the community report that flagged it.

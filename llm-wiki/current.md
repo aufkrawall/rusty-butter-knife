@@ -1,6 +1,6 @@
 # Current State
 
-Last cross-checked: 2026-12-15 (message-bus plugin kept — see log/recent.md)
+Last cross-checked: 2026-12-15 (v2.3.1 release — see log/recent.md)
 
 ## Summary
 

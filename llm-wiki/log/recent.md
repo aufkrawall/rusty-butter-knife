@@ -1,3 +1,12 @@
+## 2026-12-15 — Release v2.3.1
+
+Bumped package version to 2.3.1 (`Cargo.toml`, `Cargo.lock`, `src/app.rs`)
+and promoted `## Unreleased` to `## v2.3.1 - 2026-12-15` in `CHANGELOG.md`.
+Sole content change: the Telemetry component no longer deletes
+`_NvMsgBusBroadcast.dll`, the NVIDIA Display Container's local message-bus
+plugin rather than a confirmed telemetry module; `_DisplayDriverRAS.dll`,
+`_nvtopps.dll` and `_NvGSTPlugin.dll` are still removed.
+
 ## 2026-12-15 — Keep `_NvMsgBusBroadcast.dll`; triage of community logging report
 
 A community comment (aimed at NVCleanstall/RBK) proposed NVIDIA log-level
